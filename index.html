@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discrete LQR Value Function Visualization</title>
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js" charset="utf-8"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-area"></i> Discrete LQR Value Function Visualization</h1>
+            <p class="subtitle">Interactive 3D visualization of state and control value function surfaces for discrete-time Linear Quadratic Regulator</p>
+        </header>
+
+        <div class="description">
+            <h2><i class="fas fa-info-circle"></i> About This Visualization</h2>
+            <p>This visualization shows the value function surfaces for a discrete-time Linear Quadratic Regulator (LQR) problem. The left plot displays the state value function <code>V_k(x) = xᵀP_kx</code>, while the right plot shows the action-value function <code>Q_k(x_k, u) = x_kᵀQx_k + uᵀRu + V_{k+1}(x_{k+1})</code>.</p>
+            <p>The red valley line represents the minimum value trajectory (x=0), and the yellow markers show the optimal state and control trajectories computed by the LQR controller.</p>
+            <div class="parameters">
+                <h3><i class="fas fa-sliders-h"></i> System Parameters</h3>
+                <div class="param-grid">
+                    <div class="param-item">
+                        <span class="param-label">System matrix A:</span>
+                        <span class="param-value" id="param-A">0.8</span>
+                    </div>
+                    <div class="param-item">
+                        <span class="param-label">Control matrix B:</span>
+                        <span class="param-value" id="param-B">1.0</span>
+                    </div>
+                    <div class="param-item">
+                        <span class="param-label">State weight Q:</span>
+                        <span class="param-value" id="param-Q">1.0</span>
+                    </div>
+                    <div class="param-item">
+                        <span class="param-label">Control weight R:</span>
+                        <span class="param-value" id="param-R">1.0</span>
+                    </div>
+                    <div class="param-item">
+                        <span class="param-label">Initial state x₀:</span>
+                        <span class="param-value" id="param-x0">5.0</span>
+                    </div>
+                    <div class="param-item">
+                        <span class="param-label">Time steps N:</span>
+                        <span class="param-value" id="param-N">10</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="visualization-section">
+            <h2><i class="fas fa-chart-line"></i> Value Function Surfaces</h2>
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3><i class="fas fa-mountain"></i> State Value Function Vₖ(x)</h3>
+                    <div id="state-chart" class="chart"></div>
+                    <p class="chart-description">The quadratic value function surface <code>V_k(x) = xᵀP_kx</code> shows how the cost-to-go varies with state x and time step k.</p>
+                </div>
+                <div class="chart-card">
+                    <h3><i class="fas fa-sliders"></i> Action-Value Function Qₖ(xₖ, u)</h3>
+                    <div id="control-chart" class="chart"></div>
+                    <p class="chart-description">The Q-function surface <code>Q_k(x_k, u) = x_kᵀQx_k + uᵀRu + V_{k+1}(x_{k+1})</code> shows the cost of taking action u at state xₖ.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="trajectory-section">
+            <h2><i class="fas fa-project-diagram"></i> Optimal Trajectories</h2>
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3><i class="fas fa-route"></i> Optimal State Trajectory</h3>
+                    <div id="state-trajectory-chart" class="chart"></div>
+                    <p class="chart-description">The optimal state trajectory <code>x_k</code> converges to zero as the LQR controller minimizes the quadratic cost.</p>
+                </div>
+                <div class="chart-card">
+                    <h3><i class="fas fa-gamepad"></i> Optimal Control Sequence</h3>
+                    <div id="control-trajectory-chart" class="chart"></div>
+                    <p class="chart-description">The optimal control sequence <code>u_k</code> shows the control inputs applied at each time step.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2><i class="fas fa-calculator"></i> Numerical Results</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3><i class="fas fa-layer-group"></i> Riccati Solution</h3>
+                    <div id="riccati-results" class="result-content">
+                        <p>Loading Riccati solution data...</p>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <h3><i class="fas fa-bolt"></i> Optimal Gains</h3>
+                    <div id="gain-results" class="result-content">
+                        <p>Loading optimal gain data...</p>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <h3><i class="fas fa-tachometer-alt"></i> Performance</h3>
+                    <div id="performance-results" class="result-content">
+                        <p>Loading performance data...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Created based on MATLAB code from RLWestLake project. Visualization uses <a href="https://plotly.com/javascript/" target="_blank">Plotly.js</a>.</p>
+            <p>This page is designed for GitHub Pages deployment. <a href="https://github.com/yourusername/yourrepo" target="_blank">View on GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="visualization.js"></script>
+</body>
+</html>
